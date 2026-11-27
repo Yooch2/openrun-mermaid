@@ -4,7 +4,7 @@
 - PR: https://github.com/mermaid-js/mermaid/pull/8456
 - 작업 브랜치: https://github.com/Yooch2/mermaid/tree/bug/7013_keep-inline-code-in-labels
 - 담당: [@Yooch2](https://github.com/Yooch2)
-- 상태: 메인테이너 리뷰 대기 (10/16 제출, 커밋 3개)
+- 상태: PR Open · 재오픈과 메인테이너 리뷰 요청 (커밋 3개)
 
 ## 문제
 
@@ -87,9 +87,18 @@ if (node.type === 'text' || node.type === 'codespan') {
 
 ## 리뷰 요청
 
-다른 기여자의 PR #8502(같은 함수에서 굵게+기울임 스타일이 사라지는 버그)를 리뷰하던 filipsajdak(Collaborator)이 이 PR을 "같은 함수의 관련 버그"로 언급하고, 두 PR을 합쳐도 충돌이 없다고 확인했습니다. 같은 함수를 막 검토한 리뷰어라 이 PR의 리뷰를 직접 부탁했습니다(11/7).
+다른 기여자의 PR #8502(같은 함수에서 굵게+기울임 스타일이 사라지는 버그)를 리뷰하던 filipsajdak(Collaborator)이 이 PR을 "같은 함수의 관련 버그"로 언급하고, 두 PR을 합쳐도 충돌이 없다고 확인했습니다. 같은 함수를 막 검토한 리뷰어라 이 PR의 리뷰를 직접 부탁했습니다.
 
 ![리뷰 요청](github-review-request.png)
+
+## 이슈 재오픈 요청
+
+자동 분류는 v12.3.0에서 원래 플로차트 예제가 정상 동작하는 것을 확인하고 이슈를 닫았습니다. 같은 버전의 Live Editor에서 `htmlLabels: false`인 mindmap을 렌더링하자 백틱 안의 `superstar`가 빠져 `the !`로 표시됐습니다.
+
+- [이슈 재오픈 요청](https://github.com/mermaid-js/mermaid/issues/7013#issuecomment-6971575498)에 최소 재현 코드와 Live Editor 링크를 넣었습니다.
+- [PR 후속 댓글](https://github.com/mermaid-js/mermaid/pull/8456#issuecomment-7126951046)에서 리뷰를 요청하고, 남은 범위를 기존 이슈에서 다룰지 별도 이슈로 관리할지 물었습니다.
+
+플로차트 재검증 결과와 남은 다이어그램의 재현 결과를 따로 제시할 수 있게 됐습니다. 공통 렌더링 코드 변경은 다이어그램 유형과 설정을 바꿔 확인해야 한다는 점도 배웠습니다.
 
 ## 범위 밖
 

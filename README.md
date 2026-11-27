@@ -10,15 +10,13 @@
 
 ## 진행 현황
 
-> 2026-11-07 기준
-
 | 이슈 | 내용 | 담당 | PR | 작업 브랜치 (포크) | 상태 |
 |---|---|---|---|---|---|
-| [#7032](https://github.com/mermaid-js/mermaid/issues/7032) | 연결선 ID 앞 공백 규칙이 문법마다 다름 | @Yun-seoung | [#8459](https://github.com/mermaid-js/mermaid/pull/8459) | [Yun-seoung/mermaid](https://github.com/Yun-seoung/mermaid/tree/bug/7032_flowchart-edge-id-whitespace) | ✅ **머지 완료** (10/20) |
+| [#7032](https://github.com/mermaid-js/mermaid/issues/7032) | 연결선 ID 앞 공백 규칙이 문법마다 다름 | @Yun-seoung | [#8459](https://github.com/mermaid-js/mermaid/pull/8459) | [Yun-seoung/mermaid](https://github.com/Yun-seoung/mermaid/tree/bug/7032_flowchart-edge-id-whitespace) | ✅ **머지 완료** |
 | [#7023](https://github.com/mermaid-js/mermaid/issues/7023) | `click`이라는 이름의 노드가 그려지지 않음 | @llmdlng | [#8421](https://github.com/mermaid-js/mermaid/pull/8421) | [llmdlng/mermaid](https://github.com/llmdlng/mermaid/tree/bug/7023_flowchart-click-node) | 리뷰 대기 |
 | [#7041](https://github.com/mermaid-js/mermaid/issues/7041) | `style A,B`로 여러 노드에 스타일 지정이 안 됨 | @hoseongdev | [#8506](https://github.com/mermaid-js/mermaid/pull/8506) | [hoseongdev/mermaid](https://github.com/hoseongdev/mermaid/tree/feature/7041_flowchart-multiple-node-styles) | 리뷰 대기 |
-| [#7013](https://github.com/mermaid-js/mermaid/issues/7013) | `htmlLabels: false`에서 백틱(`) 안 글자가 사라짐 | @Yooch2 | [#8456](https://github.com/mermaid-js/mermaid/pull/8456) | [Yooch2/mermaid](https://github.com/Yooch2/mermaid/tree/bug/7013_keep-inline-code-in-labels) | 리뷰 대기 |
-| [#5976](https://github.com/mermaid-js/mermaid/issues/5976) | flowchart 타원 문법 `A(-text-)`가 그려지지 않음 | @Yooch2 | [#8571](https://github.com/mermaid-js/mermaid/pull/8571) | [Yooch2/mermaid](https://github.com/Yooch2/mermaid/tree/bug/5976_flowchart-ellipse-shape) | ✅ **승인됨**, 머지 대기 (11/7) |
+| [#7013](https://github.com/mermaid-js/mermaid/issues/7013) | `htmlLabels: false`에서 백틱 안 글자가 사라짐 | @Yooch2 | [#8456](https://github.com/mermaid-js/mermaid/pull/8456) | [Yooch2/mermaid](https://github.com/Yooch2/mermaid/tree/bug/7013_keep-inline-code-in-labels) | Open · 이슈 재오픈 및 PR 리뷰 요청 |
+| [#5976](https://github.com/mermaid-js/mermaid/issues/5976) | flowchart 타원 문법 `A(-text-)`가 그려지지 않음 | @Yooch2 | [#8571](https://github.com/mermaid-js/mermaid/pull/8571) | [Yooch2/mermaid](https://github.com/Yooch2/mermaid/tree/bug/5976_flowchart-ellipse-shape) | Open · 리뷰어 승인 · Argos 확인과 머지 검토 요청 |
 
 - 5개 이슈 모두 메인테이너가 `Status: Approved`를 붙인 이슈입니다.
 - 모든 PR에 단위 테스트와 changeset(변경 기록)을 포함했습니다.
@@ -41,21 +39,14 @@ Mermaid는 텍스트로 순서도, 마인드맵 같은 다이어그램을 그리
 
 ![렌더링 흐름에서 각 이슈의 위치](docs/pipeline.png)
 
-## 진행 과정
+## 기여 결과와 커뮤니티 소통
 
-| 날짜 | 내용 |
-|---|---|
-| 10/9 | 기여 대상을 Mermaid로 결정, 이슈 배분 |
-| 10/9 ~ 10/11 | 각 이슈에 작업 의사를 밝히는 댓글 작성, 최신 코드에서 직접 재현 |
-| 10/11 | #8421 제출 (#7023) |
-| 10/16 | #8456 제출 (#7013), 다시 검토해 2차 수정, 자동 리뷰 지적을 반영해 3차 수정 |
-| 10/17 | #8459 제출 (#7032) |
-| 10/19 ~ 10/20 | #8459 메인테이너 리뷰 → 반영 → 승인 → **머지** |
-| 10/20 | #8506 제출 (#7041) |
-| 10/27 | #8571 제출 (#5976), 로컬에서 e2e까지 검증 후 제출 |
-| 11/7 | #8571 리뷰어 승인, 커뮤니티 PR 정리 트래커에서 "머지 준비 완료"로 분류 |
+| 작업 | 구현과 검증 | 리뷰와 후속 소통 |
+|---|---|---|
+| [백틱 안 글자 누락](contributions/7013/) | mindmap·kanban·state의 공통 라벨 처리에서 백틱 안 글자가 빠지는 원인을 찾아 수정했습니다. 회귀 테스트를 추가하고 단위 테스트 6,747개를 통과했습니다. | CodeRabbit의 줄바꿈 지적을 실제 렌더링으로 확인해 반영했습니다. 원래 플로차트 예제만 자동 재검증돼 이슈가 닫힌 뒤, v12.3.0 mindmap의 최소 재현 예제와 결과를 공유하고 [재오픈](https://github.com/mermaid-js/mermaid/issues/7013#issuecomment-6971575498)과 [PR 리뷰](https://github.com/mermaid-js/mermaid/pull/8456#issuecomment-7126951046)를 요청했습니다. |
+| [플로차트 타원 렌더링](contributions/5976/) | 기존 타원 렌더러를 재사용해 `A(-text-)`가 정상적으로 그려지게 했습니다. 회귀 테스트와 브라우저 렌더링 예제로 수정 전 실패와 수정 후 통과를 확인했습니다. | 저장소 협업자가 테마 스타일·손그림·ELK에서 확인한 뒤 [승인](https://github.com/mermaid-js/mermaid/pull/8571#pullrequestreview-5806609521)했습니다. 다른 기여자의 테스트 제안에는 기존 e2e의 검증 범위를 설명했습니다. [Argos 화면 확인과 머지 검토](https://github.com/mermaid-js/mermaid/pull/8571#issuecomment-7126948123)를 요청했습니다. |
 
-날짜는 모두 한국 시간 기준입니다.
+팀은 이슈를 파서, 렌더러, 링크 처리 등 코드 흐름에 맞춰 나눠 맡고, 작업 과정과 검증 결과를 이 저장소의 이슈별 기록에 정리했습니다. 발표에서 결과를 확인할 수 있도록 수정 전후 이미지, 코드 리뷰 캡처, GitHub 원문 링크를 함께 모았습니다.
 
 ## 진행하며 배운 점
 
