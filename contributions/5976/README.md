@@ -4,7 +4,8 @@
 - PR: https://github.com/mermaid-js/mermaid/pull/8571
 - 작업 브랜치: https://github.com/Yooch2/mermaid/tree/bug/5976_flowchart-ellipse-shape
 - 담당: [@Yooch2](https://github.com/Yooch2)
-- 상태: PR Open · 리뷰어 승인 · Argos 확인과 머지 검토 요청
+- 상태: PR Open · 리뷰어 승인 · Argos 화면 비교 확인 필요
+- [최종발표 자료](../../docs/presentations/yooch2-mermaid-final.pptx) 3장에 렌더링 수정 전후, 4~5장에 검증과 PR 상태를 정리했습니다.
 
 메인 이슈 [#7013](../7013/)(PR #8456)이 머지되지 않을 경우에 대비해 **추가로 진행한 기여**입니다. 팀 예비 이슈로 확보해 두었다가, #7013 PR을 마친 뒤 작업했습니다.
 
@@ -123,7 +124,7 @@ block 다이어그램은 문법 단계에서 막히는 별개 문제이고, agen
 ## 최신 릴리스 재현과 후속 검토
 
 - [이슈의 자동 재현 댓글](https://github.com/mermaid-js/mermaid/issues/5976#issuecomment-6963159449)에서 Mermaid v12.3.0의 `A(-text-)`가 여전히 `No such shape: ellipse`를 반환하는 것을 확인했습니다.
-- [PR 후속 댓글](https://github.com/mermaid-js/mermaid/pull/8571#issuecomment-7126948123)로 새 타원 예제의 Argos 화면과 머지를 검토해 달라고 요청했습니다. 리뷰어 승인은 유지됐고 PR은 Open 상태입니다.
+- [PR 후속 댓글](https://github.com/mermaid-js/mermaid/pull/8571#issuecomment-7126948123)로 새 타원 예제의 Argos 화면과 머지를 검토해 달라고 요청했습니다. 리뷰어 승인은 유지됐고 PR은 Open 상태입니다. GitHub 검사 목록에서 Argos는 실패로 표시됩니다.
 
 기존 테스트를 통해 공개 모양 등록 범위를 파악하고, 이미 쓰이는 타원 렌더러에 연결하는 방식으로 수정 범위를 좁혔습니다. 브라우저 검증을 통해 스타일과 레이아웃에서도 의도대로 동작하는지 확인했습니다.
 

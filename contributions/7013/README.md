@@ -4,7 +4,8 @@
 - PR: https://github.com/mermaid-js/mermaid/pull/8456
 - 작업 브랜치: https://github.com/Yooch2/mermaid/tree/bug/7013_keep-inline-code-in-labels
 - 담당: [@Yooch2](https://github.com/Yooch2)
-- 상태: PR Open · 재오픈과 메인테이너 리뷰 요청 (커밋 3개)
+- 상태: PR Open · 재오픈과 메인테이너 리뷰 요청 · 기준 브랜치 develop보다 뒤처짐
+- [최종발표 자료](../../docs/presentations/yooch2-mermaid-final.pptx) 2장에 재현과 수정 전후, 4장에 CodeRabbit 피드백 대응을 정리했습니다.
 
 ## 문제
 
