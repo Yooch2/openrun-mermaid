@@ -16,7 +16,7 @@
 
 ![수정 전](before.png)
 
-이슈에 있던 flowchart 예시는 2026년 2월 PR #7276 이후 이미 해결돼 있었습니다. 최신 코드에서 직접 재현해 보고 범위를 다시 정리해 이슈에 공유했습니다.
+이슈에 있던 flowchart 예시는 PR #7276 이후 이미 해결돼 있었습니다. 최신 코드에서 직접 재현해 보고 범위를 다시 정리해 이슈에 공유했습니다.
 
 ![이슈 댓글](github-issue-full.png)
 
@@ -55,7 +55,7 @@ HTML 라벨을 만드는 함수 `markdownToHTML()`은 모르는 토큰을 `retur
 ![CodeRabbit 지적](process/05-coderabbit-multiline.png)
 ![3차 수정 전후](process/06-third-fix-multiline.png)
 
-푸시 전에 라벨 7종 × 다이어그램 3종 × 설정 2개, 총 20가지 경우를 렌더링해서 글자가 다른 경우가 없는 것을 확인했습니다. 답글을 단 뒤 리뷰 스레드가 해결 처리됐습니다.
+푸시 전에 라벨 유형, 다이어그램 종류, `htmlLabels` 설정을 바꿔 렌더링 결과를 비교했습니다. 답글을 단 뒤 리뷰 스레드가 해결 처리됐습니다.
 
 ![답글과 해결](process/08-coderabbit-resolved.png)
 
