@@ -4,7 +4,7 @@
 - PR: https://github.com/mermaid-js/mermaid/pull/8421
 - 작업 브랜치: https://github.com/llmdlng/mermaid/tree/bug/7023_flowchart-click-node
 - 담당: [@llmdlng](https://github.com/llmdlng)
-- 상태: 메인테이너 리뷰 대기 (10/11 제출)
+- 상태: PR Open · 메인테이너 리뷰 및 e2e 라벨 대기
 
 ## 문제
 
@@ -14,6 +14,10 @@
 flowchart LR
   click --- abc
 ```
+
+| 수정 전 | 수정 후 |
+|---|---|
+| ![`click`이 포함된 입력에서 빈 다이어그램](before.png) | ![`click` 노드와 연결선이 정상 표시](after.png) |
 
 ## 원인
 
@@ -28,9 +32,21 @@ Lexer가 `click` 뒤에 공백만 오면 무조건 "클릭 명령(click 노드�
 
 이슈에서는 "에러를 낸다"와 "`click`을 노드 이름으로 허용한다" 두 의견이 있었습니다. PR은 허용하는 방향으로 고쳤고, 팀에서 기존 테스트(`flow-singlenode.spec.js`)를 확인해 보니 `click`이 노드 이름에 쓸 수 있는 키워드 목록(`workingKeywords`)에 들어 있어 이 방향이 원래 설계와 맞는 것을 확인했습니다.
 
+## 검증
+
+| 항목 | 결과 |
+|---|---|
+| 신규 회귀 테스트 | 수정 전 36개 실패·18개 통과, 수정 후 54개 통과 |
+| 플로차트 단위 테스트 | 22개 파일에서 1,053개 통과·3개 건너뜀 |
+| 기존 문법 | 콜백, URL 링크, `&`로 시작하는 대상이 포함된 `click` 명령 검증 |
+
+![PR의 테스트 결과](github-validation.png)
+
 ## PR 이후
 
 - 자동 리뷰 봇(CodeRabbit)이 `&a`처럼 `&`로 시작하는 노드에 click 명령을 걸 때의 예외 케이스를 지적했고, 수정 후 해결 처리됐습니다.
-- `e2e-required` 체크는 외부 PR에 `run pr tests` 라벨이 자동으로 붙지 않아 건너뛰어진 상태입니다. 메인테이너가 라벨을 붙이면 다시 실행됩니다.
+- `run pr tests` 라벨이 없어 e2e 실행은 건너뛰었고, 필수 게이트인 `e2e-required`는 실패로 표시됩니다. PR의 CI 메모에서 라벨 추가와 재실행을 요청했습니다. [PR 검증 메모](https://github.com/mermaid-js/mermaid/pull/8421) · [실패한 게이트 로그](https://github.com/mermaid-js/mermaid/actions/runs/38139885080/job/114471505586?pr=8421)
+
+![e2e 요청과 CodeRabbit 리뷰](github-e2e-review.png)
 
 ![PR](github-pr.png)

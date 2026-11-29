@@ -4,7 +4,7 @@
 - PR: https://github.com/mermaid-js/mermaid/pull/8506
 - 작업 브랜치: https://github.com/hoseongdev/mermaid/tree/feature/7041_flowchart-multiple-node-styles
 - 담당: [@hoseongdev](https://github.com/hoseongdev)
-- 상태: 메인테이너 리뷰 대기 (10/20 제출)
+- 상태: PR Open · 자동 리뷰 반영 · e2e 라벨 대기
 
 ## 문제
 
@@ -24,17 +24,26 @@ A와 B에 스타일이 적용되지 않고, 이름이 `A,B`인 노드가 새로 
 
 ## 수정
 
-- `class`를 처리하는 `setClass()`와 같은 방식으로, 대상 이름을 쉼표로 나눠 각 노드에 스타일을 적용했습니다. 바꾼 곳은 `styleStatement` 규칙 하나입니다.
-- 노드 1개·2개·3개, 여러 스타일 속성, 다른 노드는 그대로인지, 라벨과 모양 유지, 없는 노드 지정 등 회귀 테스트 5개를 추가했습니다(수정 전 4개 실패 → 수정 후 통과).
+- 처음에는 `class`처럼 대상 이름을 쉼표로 분리했습니다. CodeRabbit이 `style A, B ...`에서 파서가 B를 스타일 값 쪽으로 넘기는 문제를 지적해, [`styleTargetList` 전용 문법](https://github.com/mermaid-js/mermaid/pull/8506/commits/ce3d0ab4dcfc910f4f594ef970f732be4f9a0eb0)으로 대상 목록을 직접 읽도록 수정했습니다.
+- 처음 추가한 회귀 사례 5개에 [쉼표 뒤 공백 사례 2개](https://github.com/mermaid-js/mermaid/pull/8506/commits/e39fe67a5758d890ce368e91d6ab11a566d3d853)를 보강했습니다. 1차 검증에서는 플로차트 테스트 1,004개가 통과했고 3개를 건너뛰었습니다.
 - 문서(`flowchart.md`)에 예시를 추가하고, 새 기능이라 minor changeset을 넣었습니다.
 
 ## 범위
 
 노드 이름 안에 쉼표를 쓰기 위한 이스케이프(`\,`)는 따로 작업이 필요해서, PR에 "이슈 일부 해결(Partially addresses)"로 명시했습니다.
 
-## PR 이후
+## 자동 리뷰와 CI
 
-- 자동 리뷰 봇(CodeRabbit)이 쉼표 뒤에 공백이 있는 경우(`style A, B ...`)를 지적해 검토 중입니다. 참고로 기존 `class` 문법도 `class A, B`는 지원하지 않습니다.
-- `e2e-required` 체크는 외부 PR에 `run pr tests` 라벨이 자동으로 붙지 않아 건너뛰어진 상태입니다.
+| CodeRabbit의 지적 | 파서 수정 |
+|---|---|
+| ![쉼표 뒤 공백이 있는 케이스에 대한 지적](coderabbit-comma-space.png) | ![styleTargetList 전용 문법으로 수정](parser-style-target-list.png) |
+
+`run pr tests` 라벨이 없어 e2e와 Argos 실행이 건너뛰어졌고, `e2e-required`는 실패로 표시됩니다. PR에서 라벨을 요청했고, GitHub Discussions에서 커뮤니티 기여자로부터 **라벨을 붙인 뒤 브랜치에 push**하는 순서를 안내받았습니다.
+
+[PR 라벨 요청 댓글](https://github.com/mermaid-js/mermaid/pull/8506#issuecomment-6968499234) · [GitHub Discussions #8736](https://github.com/mermaid-js/mermaid/discussions/8736) · [현재 체크](https://github.com/mermaid-js/mermaid/pull/8506/checks)
+
+| 필수 e2e 검사 | 커뮤니티 안내 |
+|---|---|
+| ![e2e-required 실패와 실행이 건너뛰어진 과정](github-e2e-check.png) | ![Discussions 답변과 후속 소통](github-discussion-reply.png) |
 
 ![PR](github-pr.png)

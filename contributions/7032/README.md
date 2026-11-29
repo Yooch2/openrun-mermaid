@@ -15,6 +15,12 @@ A[bla]e1@--> B                  %% 공백 없음: 실패
 A@{shape: circle} e1@--> B      %% 새 모양 문법 뒤 공백: 실패
 ```
 
+## 재현 범위 확인
+
+작업 의사를 밝힌 뒤 develop에서 직접 실행해 확인한 실패 사례를 3개에서 4개로 정정하고, 렉서와 문법에서 각각 의심되는 원인을 공유했습니다.
+
+![이슈에서 재현 범위를 정정한 댓글](github-reproduction-update.png)
+
 ## 원인
 
 원인이 두 가지였습니다.
@@ -28,6 +34,16 @@ A@{shape: circle} e1@--> B      %% 새 모양 문법 뒤 공백: 실패
 2. 문법 규칙 2개(`node shapeData spaceList`, `vertexStatement link node shapeData spaceList`)를 추가해 `A@{...} e1@--> B@{...} e2@--> C` 같은 연결도 동작하게 했습니다. 새 문법 충돌은 없습니다.
 
 이제 연결선 ID에는 괄호 문자를 쓸 수 없는데, 원래 의도된 사용법은 아니라고 판단해 PR에 함께 적었습니다.
+
+## 검사와 리뷰 대응
+
+Argos가 기존 스냅숏의 판단을 기다리면서 실패로 표시됐습니다. 협업자 설명과 [기준 이미지 업로드 수정 PR #8477](https://github.com/mermaid-js/mermaid/pull/8477)을 참고해 원인을 확인했습니다. 이후 리뷰에 맞춰 연결선 ID의 문자 제한과 노드 모양별 회귀 테스트를 보강하고, e2e 실패 상태도 답글에서 공유했습니다. [테스트 보강 커밋](https://github.com/mermaid-js/mermaid/pull/8459/commits/72f07324433c37624da5812f778aaa0fc884f3b5) · [승인 리뷰](https://github.com/mermaid-js/mermaid/pull/8459#pullrequestreview-5573590215)
+
+![Argos 표시의 원인을 설명한 협업자 댓글](github-argos-context.png)
+
+| 리뷰 요청 | 수정 후 답글 |
+|---|---|
+| ![추가 검증을 요청한 리뷰](github-review-requests.png) | ![리뷰 반영과 e2e 결과를 공유한 답글](github-review-response.png) |
 
 ## 리뷰와 머지
 

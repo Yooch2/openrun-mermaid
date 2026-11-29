@@ -25,6 +25,10 @@
 
 이슈별 상세 기록: [`contributions/`](contributions/)
 
+- [전아림 · #7023](contributions/7023/) — 수정 전후 화면, 회귀 테스트, e2e 라벨 요청
+- [김호성 · #7041](contributions/7041/) — 자동 리뷰 반영, 파서 수정, CI와 Discussions 대응
+- [최윤성 · #7032](contributions/7032/) — 재현 범위 정정, Argos 소통, 리뷰 대응과 머지
+
 ## 왜 Mermaid인가
 
 Mermaid는 텍스트로 순서도, 마인드맵 같은 다이어그램을 그리는 도구입니다. GitHub과 Notion의 마크다운에 기본으로 들어가 있고, AI가 다이어그램을 만들 때도 대부분 Mermaid 코드로 출력합니다.
