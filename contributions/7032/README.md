@@ -35,6 +35,14 @@ A@{shape: circle} e1@--> B      %% 새 모양 문법 뒤 공백: 실패
 
 이제 연결선 ID에는 괄호 문자를 쓸 수 없는데, 원래 의도된 사용법은 아니라고 판단해 PR에 함께 적었습니다.
 
+## 수정 전후 렌더링
+
+수정 전에는 `A[bla]e1@--> B` 입력이 `LINK_ID` 파싱 오류로 실패했습니다. 같은 입력을 #8459 머지 결과에서 렌더링했을 때 두 노드와 연결선이 정상적으로 표시됐습니다.
+
+| 수정 전 | 수정 후 |
+|---|---|
+| ![파싱 오류](before.png) | ![정상 렌더링](after.png) |
+
 ## 검사와 리뷰 대응
 
 Argos가 기존 스냅숏의 판단을 기다리면서 실패로 표시됐습니다. 협업자 설명과 [기준 이미지 업로드 수정 PR #8477](https://github.com/mermaid-js/mermaid/pull/8477)을 참고해 원인을 확인했습니다. 이후 리뷰에 맞춰 연결선 ID의 문자 제한과 노드 모양별 회귀 테스트를 보강하고, e2e 실패 상태도 답글에서 공유했습니다. [테스트 보강 커밋](https://github.com/mermaid-js/mermaid/pull/8459/commits/72f07324433c37624da5812f778aaa0fc884f3b5) · [승인 리뷰](https://github.com/mermaid-js/mermaid/pull/8459#pullrequestreview-5573590215)
