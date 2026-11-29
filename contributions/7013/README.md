@@ -4,8 +4,8 @@
 - PR: https://github.com/mermaid-js/mermaid/pull/8456
 - 작업 브랜치: https://github.com/Yooch2/mermaid/tree/bug/7013_keep-inline-code-in-labels
 - 담당: [@Yooch2](https://github.com/Yooch2)
-- 상태: PR Open · 재오픈과 메인테이너 리뷰 요청 · 기준 브랜치 develop보다 뒤처짐
-- [최종발표 자료](../../docs/presentations/yooch2-mermaid-final.pptx) 2장에 재현과 수정 전후, 4장에 CodeRabbit 피드백 대응을 정리했습니다.
+- 상태: 이슈 Closed · PR Open · 재오픈과 PR 리뷰 요청
+- [최종발표 자료](../../docs/presentations/yooch2-mermaid-final.pptx) 2장에 재현과 수정 전후, 4장에 CodeRabbit 피드백 대응, 5장에 OpenSysML의 외부 재현을 정리했습니다.
 
 ## 문제
 
@@ -100,6 +100,14 @@ if (node.type === 'text' || node.type === 'codespan') {
 - [PR 후속 댓글](https://github.com/mermaid-js/mermaid/pull/8456#issuecomment-7126951046)에서 리뷰를 요청하고, 남은 범위를 기존 이슈에서 다룰지 별도 이슈로 관리할지 물었습니다.
 
 플로차트 재검증 결과와 남은 다이어그램의 재현 결과를 따로 제시할 수 있게 됐습니다. 공통 렌더링 코드 변경은 다이어그램 유형과 설정을 바꿔 확인해야 한다는 점도 배웠습니다.
+
+## OpenSysML에서의 재현
+
+[OpenSysML PR #2591](https://github.com/Open-MBEE/OpenSysML/pull/2591)의 **Known limitations** 항목에, PDF 출력용 SVG 라벨에서 상태 다이어그램의 백틱 안 글자가 사라지는 사례가 나옵니다. 상태 노트의 인라인 코드가 통째로 사라지고, 전이 라벨의 인라인 코드도 누락됐습니다. 이 항목은 [Mermaid 이슈 #7013](https://github.com/mermaid-js/mermaid/issues/7013)과 [수정 PR #8456](https://github.com/mermaid-js/mermaid/pull/8456)을 직접 인용합니다. 두 타임라인에는 OpenSysML PR의 교차 참조가 추가됐습니다.
+
+이슈는 재오픈 요청이 남아 있는 닫힘 상태이고 PR #8456은 열려 있습니다. OpenSysML PR에서 적용한 도형 라벨 우회 수정은 별도 이슈 #7012를 다뤘습니다.
+
+[발표 및 보고서 기여 요약](../../docs/presentations/yooch2-contribution-report.md)
 
 ## 범위 밖
 

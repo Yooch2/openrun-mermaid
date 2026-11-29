@@ -15,7 +15,7 @@
 | [#7032](https://github.com/mermaid-js/mermaid/issues/7032) | 연결선 ID 앞 공백 규칙이 문법마다 다름 | @Yun-seoung | [#8459](https://github.com/mermaid-js/mermaid/pull/8459) | [Yun-seoung/mermaid](https://github.com/Yun-seoung/mermaid/tree/bug/7032_flowchart-edge-id-whitespace) | ✅ **머지 완료** |
 | [#7023](https://github.com/mermaid-js/mermaid/issues/7023) | `click`이라는 이름의 노드가 그려지지 않음 | @llmdlng | [#8421](https://github.com/mermaid-js/mermaid/pull/8421) | [llmdlng/mermaid](https://github.com/llmdlng/mermaid/tree/bug/7023_flowchart-click-node) | 리뷰 대기 |
 | [#7041](https://github.com/mermaid-js/mermaid/issues/7041) | `style A,B`로 여러 노드에 스타일 지정이 안 됨 | @hoseongdev | [#8506](https://github.com/mermaid-js/mermaid/pull/8506) | [hoseongdev/mermaid](https://github.com/hoseongdev/mermaid/tree/feature/7041_flowchart-multiple-node-styles) | 리뷰 대기 |
-| [#7013](https://github.com/mermaid-js/mermaid/issues/7013) | `htmlLabels: false`에서 백틱 안 글자가 사라짐 | @Yooch2 | [#8456](https://github.com/mermaid-js/mermaid/pull/8456) | [Yooch2/mermaid](https://github.com/Yooch2/mermaid/tree/bug/7013_keep-inline-code-in-labels) | Open · 이슈 재오픈 및 PR 리뷰 요청 · develop 반영 필요 |
+| [#7013](https://github.com/mermaid-js/mermaid/issues/7013) | `htmlLabels: false`에서 백틱 안 글자가 사라짐 | @Yooch2 | [#8456](https://github.com/mermaid-js/mermaid/pull/8456) | [Yooch2/mermaid](https://github.com/Yooch2/mermaid/tree/bug/7013_keep-inline-code-in-labels) | PR Open · 이슈 닫힘 · 재오픈 및 PR 리뷰 요청 |
 | [#5976](https://github.com/mermaid-js/mermaid/issues/5976) | flowchart 타원 문법 `A(-text-)`가 그려지지 않음 | @Yooch2 | [#8571](https://github.com/mermaid-js/mermaid/pull/8571) | [Yooch2/mermaid](https://github.com/Yooch2/mermaid/tree/bug/5976_flowchart-ellipse-shape) | Open · 리뷰어 승인 · Argos 화면 비교 확인 필요 |
 
 - 5개 이슈 모두 메인테이너가 `Status: Approved`를 붙인 이슈입니다.
@@ -50,9 +50,10 @@ Mermaid는 텍스트로 순서도, 마인드맵 같은 다이어그램을 그리
 
 ## 유창희(@Yooch2)의 기여
 
-[최종발표 자료 다운로드 (PPTX, 5장)](docs/presentations/yooch2-mermaid-final.pptx) · 두 이슈의 수정 전후 화면, 테스트 결과, 리뷰와 후속 소통을 담았습니다.
+[최종발표 자료 다운로드 (PPTX, 5장)](docs/presentations/yooch2-mermaid-final.pptx) · [결과보고서 기여 요약](docs/presentations/yooch2-contribution-report.md)
 
 - **라벨 버그 (#7013)** — 최초 플로차트 예제는 정상 동작하는 것을 확인하고 mindmap·kanban·state에서 재현되는 범위를 이슈 댓글로 정정했습니다. 공통 렌더링 코드를 수정하는 과정에서 HTML 라벨과 출력이 달라지는 경우를 발견해 백틱을 유지했고, 리뷰에서 나온 여러 줄 입력도 재현해 처리했습니다. 회귀 테스트 4개 케이스와 전체 단위 테스트 6,747개로 확인했습니다. [수정 전후 화면과 리뷰 해결 기록](contributions/7013/)
+- **외부 재현** — OpenSysML은 PDF 출력용 Mermaid 상태 다이어그램에서 백틱 안 글자가 빠지는 현상을 재현했고, 이슈 #7013과 수정 PR #8456을 직접 인용했습니다. [OpenSysML PR #2591의 Known limitations](https://github.com/Open-MBEE/OpenSysML/pull/2591)
 - **타원 버그 (#5976)** — 플로차트 파싱은 정상이고 렌더러의 모양 선택에서 실패한다는 점을 확인했습니다. 기존 테스트가 공개 모양 이름을 제한하는 이유를 살펴본 뒤, 등록된 타원 렌더러에 연결하는 방식으로 수정 범위를 줄였습니다. 전체 단위 테스트 6,879개와 로컬 플로차트 e2e 17개를 통과했고, 저장소 협업자도 직접 재현과 수정 결과를 확인해 승인했습니다. [실패·통과 화면과 승인 리뷰](contributions/5976/)
 - **팀에 공유한 내용** — 외부 기여자 PR에서 `run pr tests` 라벨과 e2e 검사가 어떻게 연결되는지 분석해 팀 기여 기록에 공유했습니다. 본인 담당 PR 두 건의 수정 전후 이미지와 검증 과정도 발표 근거로 정리했습니다. [#7013 기록](contributions/7013/) · [#5976 기록](contributions/5976/)
 
@@ -76,4 +77,5 @@ docs/
   pipeline.png   이슈 위치 그림
   selection.md   저장소 선정 과정
   presentations/yooch2-mermaid-final.pptx   유창희 최종발표 자료
+  presentations/yooch2-contribution-report.md   유창희 결과보고서 기여 요약
 ```

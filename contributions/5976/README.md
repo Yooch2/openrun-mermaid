@@ -5,7 +5,7 @@
 - 작업 브랜치: https://github.com/Yooch2/mermaid/tree/bug/5976_flowchart-ellipse-shape
 - 담당: [@Yooch2](https://github.com/Yooch2)
 - 상태: PR Open · 리뷰어 승인 · Argos 화면 비교 확인 필요
-- [최종발표 자료](../../docs/presentations/yooch2-mermaid-final.pptx) 3장에 렌더링 수정 전후, 4~5장에 검증과 PR 상태를 정리했습니다.
+- [최종발표 자료](../../docs/presentations/yooch2-mermaid-final.pptx) 3장에 v12.3.0 재현 댓글과 수정 전후, 4~5장에 협업자 검증과 Argos 후속 검토 요청을 정리했습니다.
 
 메인 이슈 [#7013](../7013/)(PR #8456)이 머지되지 않을 경우에 대비해 **추가로 진행한 기여**입니다. 팀 예비 이슈로 확보해 두었다가, #7013 PR을 마친 뒤 작업했습니다.
 
