@@ -6,7 +6,31 @@
 - 주제: **작성한 대로 그려지지 않는 다이어그램 문법 버그 수정**
 - 팀원: [@llmdlng](https://github.com/llmdlng) · [@Yun-seoung](https://github.com/Yun-seoung) · [@hoseongdev](https://github.com/hoseongdev) · [@Yooch2](https://github.com/Yooch2)
 
+- 팀 노션: **[공개SW실습 3조 오픈런](https://ivory-metal-3c3.notion.site/SW-3-3f46ae8e6cbf814ab6bde4fccb70135f)** (로그인 없이 열람 가능)
+
 실제 코드 기여는 모두 mermaid 공식 저장소에 PR로 올렸고, 이 저장소에는 진행 과정과 근거 자료를 모아 두었습니다.
+
+## 평가 항목별 바로가기
+
+| 평가 항목 | 노션 | 이 저장소 |
+|---|---|---|
+| 로드맵과 마일스톤 (계획의 구체성) | [로드맵](https://ivory-metal-3c3.notion.site/3f46ae8e6cbf81d5bfcdd770dfceeff4) | [진행 현황](#진행-현황) |
+| 개인별 역할 분담 (팀 역할 분담) | [팀 소개](https://ivory-metal-3c3.notion.site/3f46ae8e6cbf81558190c281ef3cf72b) | [팀원과 역할](#팀원과-역할) |
+| 주 1회 이상 회의록 (팀워크, 블로깅) | [회의록](https://ivory-metal-3c3.notion.site/9c4e356496e5405d8c93c26add5f12a5) | — |
+| 이슈·커밋·PR·코드리뷰·오너와 소통 기록 (기여 결과, 커뮤니티 참여) | [기여 기록](https://ivory-metal-3c3.notion.site/af4452a0b64e4aefb289138f0298c770) · [최종발표](https://ivory-metal-3c3.notion.site/4256ae8e6cbf80b499ccdf489b3cb2a0) | [`contributions/`](contributions/) |
+| 멘토링 기록 (멘토링 보고서 근거) | [멘토링 기록](https://ivory-metal-3c3.notion.site/4276ae8e6cbf80a3aba0c32424d8640b) | — |
+| 각자 배운 점 (성장) | [각자 배운 점](https://ivory-metal-3c3.notion.site/4276ae8e6cbf80579052e2e77ab6afae) | [진행하며 배운 점](#진행하며-배운-점) |
+
+주제 선정 근거는 노션의 [주제 선정 자료](https://ivory-metal-3c3.notion.site/3f46ae8e6cbf817da27acac80441d553)와 [주제 발표 내용](https://ivory-metal-3c3.notion.site/3f46ae8e6cbf8127bc03ffba6c36d65e), 이 저장소의 [`docs/selection.md`](docs/selection.md)에 있습니다.
+
+## 팀원과 역할
+
+| 이름 | GitHub | 담당 이슈 | 역할 |
+|---|---|---|---|
+| 유창희 | [@Yooch2](https://github.com/Yooch2) | #7013, #5976 | 팀장: 신청서 제출, 일정·멘토 연락, 회의록, 팀 GitHub 기록 저장소, 외부 PR 분석 |
+| 최윤성 | [@Yun-seoung](https://github.com/Yun-seoung) | #7032 | 노션 총책임, 후보 저장소 조사, 팀 첫 머지 |
+| 김호성 | [@hoseongdev](https://github.com/hoseongdev) | #7041 | CI(e2e 라벨) 문제 원인 분석, 커뮤니티 소통 (Discussions, Discord) |
+| 전아림 | [@llmdlng](https://github.com/llmdlng) | #7023 | 팀 첫 PR 제출(10/11), 회귀 테스트 54개 작성 |
 
 ## 진행 현황
 
