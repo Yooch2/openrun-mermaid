@@ -10,6 +10,11 @@
 
 실제 코드 기여는 모두 mermaid 공식 저장소에 PR로 올렸고, 이 저장소에는 진행 과정과 근거 자료를 모아 두었습니다.
 
+## 팀 최종 제출 자료
+
+- [전체 발표 PPTX](docs/presentations/openrun-team-final.pptx) · 최윤성 작성
+- [전체 결과보고서 HWP](docs/presentations/openrun-team-report.hwp) · 김호성 작성
+
 ## 평가 항목별 바로가기
 
 | 평가 항목 | 노션 | 이 저장소 |
